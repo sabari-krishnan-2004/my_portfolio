@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 252 85% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 10% 10%;
+
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 5% 45%;
+
+    --accent: 252 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 5% 90%;
+    --input: 240 5% 90%;
+    --ring: 252 85% 60%;
+
+    --radius: 0.5rem;
+
+    /* Hero section background */
+    --hero-bg: 240 10% 96%;
+  }
+
+  .dark {
+    --background: 240 10% 10%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 15%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 252 85% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 10% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 10% 20%;
+    --muted-foreground: 240 5% 60%;
+    --accent: 252 85% 60%;
+    --accent-foreground: 0 0% 100%;
+    --border: 240 10% 20%;
+    --input: 240 10% 20%;
+    --hero-bg: 240 10% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+    cursor: none;
+    /* Hide default cursor */
+  }
+
+  /* Ensure cursor remains hidden on interactive elements */
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select {
+    cursor: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'DM Serif Display', serif;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply text-primary;
+  }
+
+  .hero-section {
+    background-color: hsl(var(--hero-bg));
+  }
+
+  .accent-text {
+    @apply text-primary;
+  }
+}
+
+@layer components {
+  .geometric-dot {
+    @apply absolute w-2 h-2 rounded-full bg-muted-foreground/30;
+  }
+
+  /* positioned wrapper for a geometric line (rotation applied to this element) */
+  .geometric-line {
+    @apply absolute rotate-45;
+    /* rotation handled on wrapper */
+  }
+
+  /* the visible bar inside the wrapper */
+  .geometric-line-inner {
+    @apply bg-primary rounded-sm;
+    width: 3.5rem;
+    /* slightly larger than original small size */
+    height: 0.15rem;
+    /* thinner line */
+  }
+
+  /* small circle centered on the line that can rotate in place */
+  .geometric-line-center {
+    @apply bg-primary rounded-full border border-white/20;
+    width: 0.6rem;
+    height: 0.6rem;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transform-origin: center center;
+  }
+
+  @media (min-width: 640px) {
+    .geometric-line-inner {
+      width: 6rem;
+      height: 0.2rem;
+    }
+
+    .geometric-line-center {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .geometric-line-inner {
+      width: 8rem;
+      height: 0.22rem;
+    }
+
+    .geometric-line-center {
+      width: 0.85rem;
+      height: 0.85rem;
+    }
+  }
+
+  .geometric-shape {
+    @apply absolute border-2 border-primary/30 rounded-full;
+  }
+}
