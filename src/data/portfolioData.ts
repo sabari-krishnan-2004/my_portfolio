@@ -10,7 +10,7 @@ export const personalInfo = {
   phone: "+91 8667785437",
   location: "Chennai, India",
   bio: "Results-oriented web developer with expertise in both frontend and backend development. Proficient in Python, Java, and JavaScript with a strong problem-solving ability. Currently expanding skills in machine learning and artificial intelligence.",
-  resumeUrl: "/Resume final 2.pdf", // Updated resume URL
+  resumeUrl: "/sabari resume final 3.docx", // Updated resume URL
   socialLinks: {
     github: "https://github.com/sabari-krishnan-2004",
     linkedin: "https://www.linkedin.com/in/sabari-krishnan-p-218b69274/",

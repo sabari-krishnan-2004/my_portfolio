@@ -50,7 +50,7 @@ export const About = () => {
 
               <motion.a
                 href={personalInfo.resumeUrl}
-                download="Sabari_Krishnan_Resume.pdf"
+                download="Sabari_Krishnan_Resume.docx"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium transition-all hover:bg-primary/90"
